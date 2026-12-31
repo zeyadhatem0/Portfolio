@@ -8,7 +8,7 @@ export default function SkillsCard({ category, skills }: SkillCategory) {
       className="
         relative overflow-hidden rounded-2xl border-2
         p-6 transition-all duration-300
-        ds-border-color ds-bg-alt
+        ds-border-color ds-bg-card
         hover:-translate-y-2
         hover:shadow-[0_0_20px_rgba(37,99,235,0.4)]
       "

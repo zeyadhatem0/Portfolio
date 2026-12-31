@@ -17,7 +17,7 @@ export default function CertificationCard({
     <div className="relative w-[90%] group Reveal-Section overflow-hidden">
 
       <div
-        className={`rounded-xl overflow-hidden shadow-lg border ds-border-color ds-bg-alt`}
+        className={`rounded-xl overflow-hidden shadow-lg border ds-border-color ds-bg-card`}
       >
         <div className="relative w-full h-48 overflow-hidden">
           <Image

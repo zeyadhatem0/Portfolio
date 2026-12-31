@@ -38,6 +38,10 @@
     background-color: var(--color-bg-form);
   }
 
+   .ds-bg-card {
+    background-color: var(--color-bg-card);
+  }
+
   /* ================= COLORS ================= */
   .ds-text-primary {
     color: var(--color-text-primary);

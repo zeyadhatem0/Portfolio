@@ -10,7 +10,7 @@ export default function AddressSection({ titel, text }: Props) {
     <div className="text-center mb-14">
       <KineticText
         text={titel}
-        className="font-bold mb-1 capitalize ds-text-5xl"
+        className="font-bold mb-1 capitalize ds-text-4xl lg:ds-text-5xl"
       />
 
       <p className="ds-text-lg">{text}</p>

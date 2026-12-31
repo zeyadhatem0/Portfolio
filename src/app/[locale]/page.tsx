@@ -1,4 +1,3 @@
-import HomeLayout from "@/shared/components/layout/HomeLayout";
 import Hero from "../../shared/components/hero/Hero";
 import About from "../../shared/components/about/About";
 import Certification from "../../shared/components/certification/Certification";
@@ -9,7 +8,7 @@ import { SmoothCursor } from "@/components/ui/smooth-cursor";
 
 export default function Home() {
   return (
-    <HomeLayout>
+    <>
       <Hero />
       <About />
       <Certification />
@@ -18,6 +17,6 @@ export default function Home() {
       <Contact />
 
       <SmoothCursor />
-    </HomeLayout>
+    </>
   );
 }

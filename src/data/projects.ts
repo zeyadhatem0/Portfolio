@@ -1,165 +1,91 @@
 import { Popflix, Task, Grocery, Faster, Portfolio, Dashboard } from "@/assets/images/images";
 import { StaticImageData } from "next/image";
+import { IconType } from "react-icons";
+import { SiNextdotjs, SiTailwindcss, SiThemoviedatabase, SiTypescript } from "react-icons/si";
 
-export interface Project {
+
+
+
+export type Tech = {
+    name: string;
+    icon: IconType;
+    color?: string;
+};
+
+export type Project = {
     id: number;
+    subTitle: string;
     title: string;
-    subtitle: string;
-    img: StaticImageData;
-    tech: string[];
-    desc: string;
+    description: string;
+    image: typeof Popflix;
+    lib?: string[];
     list?: {
         [key: string]: string;
     };
-    demoLink?: string;
-    githubLink?: string;
-}
-
-export interface MiniProject {
-    id: number;
-    title: string;
-    subtitle: string;
-    desc: string;
-      tech: string[];
-    demoLink?: string;
-    githubLink?: string;
-}
-
+    tech: Tech[];
+    github: string;
+    linkedin: string;
+    demo: string;
+    videoLink: string;
+    poster: string;
+};
 
 export const projects: Project[] = [
     {
         id: 1,
-        title: "PopFlix",
-        subtitle: "Movies website",
-        img: Popflix,
+        subTitle: "popflix",
+        title: "Popflix",
+        description:
+            "A movie discovery app where users can search, browse trending titles and save favorites.",
+        image: Popflix,
         tech: [
-            "Next.js",
-            "TypeScript",
-            "Tailwind CSS",
-            "React Query",
-            "NextAuth",
-            "Shadcn UI",
+            { name: "Next.js", icon: SiNextdotjs },
+            { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
+            { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
+            { name: "TMDB API", icon: SiThemoviedatabase, color: "#01B4E4" },
         ],
-
-        desc: "A modern movie platform to explore films and actors with detailed information, search, filtering, and personalized features.",
-
-        list: {
-            1: "Browse trending and upcoming movies",
-            2: "View movie details (cast, ratings, trailers)",
-            3: "Actor pages with full filmography",
-            4: "Search for movies and actors",
-            5: "Authentication and favorites system",
-            6: "Responsive UI with Tailwind CSS and Shadcn UI",
-        },
-        demoLink: "https://popflix-tau.vercel.app/",
-        githubLink: "https://github.com/Zeyadhatem391/Popflix_Next",
+        github: "https://github.com/username/popflix",
+        linkedin: "https://www.linkedin.com/in/username",
+        demo: "https://popflix.example.com",
+        videoLink: "https://res.cloudinary.com/hnmpedxc/video/upload/q_auto,f_auto,w_720/hero_video",
+        poster: "https://res.cloudinary.com/hnmpedxc/image/upload/v1792756267/hero_video_-_frame_at_0m0s.jpg"
     },
     {
         id: 2,
-        title: "Task Manager",
-        subtitle: "Web Application",
-        img: Task,
-        tech: ["TypeScript", "TailwindCSS", "Next.js", "Laravel", "MySQL"],
-        desc: "Another project built with TypeScript and modern UI/UX patterns.",
-        demoLink: "https://workflow-khaki-one.vercel.app/",
-        githubLink: "https://github.com/Zeyadhatem391/workflow",
+        subTitle: "popflix",
+        title: "Popflix",
+        description:
+            "A movie discovery app where users can search, browse trending titles and save favorites.",
+        image: Popflix,
+        tech: [
+            { name: "Next.js", icon: SiNextdotjs },
+            { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
+            { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
+            { name: "TMDB API", icon: SiThemoviedatabase, color: "#01B4E4" },
+        ],
+        github: "https://github.com/username/popflix",
+        linkedin: "https://www.linkedin.com/in/username",
+        demo: "https://popflix.example.com",
+        videoLink: "https://res.cloudinary.com/hnmpedxc/video/upload/q_auto,f_auto,w_1920/hero_video",
+        poster: "https://res.cloudinary.com/hnmpedxc/image/upload/v1792756267/hero_video_-_frame_at_0m0s.jpg"
     },
     {
         id: 3,
-        title: "Grocery",
-        subtitle: "Grocery E-commerce Website",
-        img: Grocery,
-
+        subTitle: "popflix",
+        title: "Popflix",
+        description:
+            "A movie discovery app where users can search, browse trending titles and save favorites.",
+        image: Popflix,
         tech: [
-            "Next.js",
-            "TypeScript",
-            "Tailwind CSS",
-            "React Query",
-            "NextAuth",
-            "Stripe",
-            "REST API",
+            { name: "Next.js", icon: SiNextdotjs },
+            { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
+            { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
+            { name: "TMDB API", icon: SiThemoviedatabase, color: "#01B4E4" },
         ],
-
-        desc: "A modern grocery e-commerce platform for browsing and purchasing fresh vegetables and daily essentials with a seamless shopping and checkout experience.",
-
-        list: {
-            1: "Browse products by categories (Vegetables, Fruits, Dairy, etc.)",
-            2: "Shopping cart with real-time updates",
-            3: "Secure checkout process with shipping and payment integration",
-            4: "Order tracking system with status updates",
-        },
-
-        demoLink: "https://grocere.netlify.app/",
-        githubLink: "https://github.com/Abdulrahmanfawzy/grocery-next",
+        github: "https://github.com/username/popflix",
+        linkedin: "https://www.linkedin.com/in/username",
+        demo: "https://popflix.example.com",
+        videoLink: "https://res.cloudinary.com/hnmpedxc/video/upload/q_auto,f_auto,w_1920/hero_video",
+        poster: "https://res.cloudinary.com/hnmpedxc/image/upload/v1792756267/hero_video_-_frame_at_0m0s.jpg"
     },
-    {
-        id: 4,
-        title: "E-Commerce Dashboard",
-        subtitle: "E-Commerce Management System",
-        img: Dashboard,
-        tech: [
-            "Next.js",
-            "TypeScript",
-            "Tailwind CSS",
-            "NextAuth",
-            "Shadcn UI",
-        ],
-
-        desc: "A complete e-commerce management dashboard that enables administrators and staff to efficiently manage products, categories, orders, coupons, reports, and customer inquiries through a secure role-based access system.",
-
-        list: {
-            1: "Role-based authentication (Admin, Employee, User)",
-            2: "Manage products and categories",
-            3: "Track and update customer orders",
-            4: "Create and manage discount coupons",
-            5: "Analytics and reports dashboard",
-            6: "Inbox for handling customer messages",
-        },
-
-        demoLink: "https://ecommerce-dashboard-puce-pi.vercel.app/",
-        githubLink: "https://github.com/Zeyadhatem391/Ecommerce-dashboard",
-    },
-
-    {
-        id: 5,
-        title: "Portfolio",
-        subtitle: "Old Portfolio",
-        img: Portfolio,
-        tech: ["HTML", "CSS", "Bootstrap", "JavaScript", "React.js"],
-        desc: "Responsive web application built with HTML, CSS, Bootstrap, JavaScript, and React.js, showcasing interactive UI components and modern frontend development skills.",
-        demoLink: "https://portfolio-88fc5.web.app/",
-        githubLink: "https://github.com/Zeyadhatem391/portfolio_old",
-    },
-    {
-        id: 6,
-        title: "Faster",
-        subtitle: "NTI Task",
-        img: Faster,
-        tech: ["HTML", "CSS", "Bootstrap", "Responsive"],
-        desc: "A responsive frontend web project developed as part of the NTI Full Stack Web Development training.The project was built using HTML, CSS, and Bootstrap, focusing on clean UI design, responsive layouts, and proper code structure.",
-        demoLink: "https://zeyadhatem391.github.io/NTI_Faster/",
-        githubLink: "https://github.com/Zeyadhatem391/NTI_Faster",
-    },
-];
-
-
-export const miniProjects: MiniProject[] = [
-    {
-        id: 1,
-        title: "PopFlix",
-        subtitle: "Movies website",
-      
-        desc: "A modern movie platform to explore films and actors with detailed information.",
-        tech: [
-            "Next.js",
-            "Zustand",
-            "Shadcn UI",
-        ],
-    
-        demoLink: "https://popflix-tau.vercel.app/",
-        githubLink: "https://github.com/Zeyadhatem391/Popflix_Next",
-    },
-
-
-   
 ];

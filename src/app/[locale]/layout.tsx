@@ -4,6 +4,7 @@ import "../globals.css";
 import { PortfolioHero } from "@/assets/images/images";
 import { NextIntlClientProvider } from "next-intl";
 import AppProviders from "@/Providers/AppProvider";
+import HomeLayout from "@/shared/components/layout/HomeLayout";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -65,7 +66,7 @@ export default async function LocaleLayout({
       <body className="min-h-full flex flex-col">
         <AppProviders>
           <NextIntlClientProvider locale={locale}>
-            {children}
+            <HomeLayout>{children}</HomeLayout>
           </NextIntlClientProvider>
         </AppProviders>
       </body>

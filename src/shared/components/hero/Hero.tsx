@@ -38,7 +38,7 @@ export default function Hero() {
 
   return (
     <div
-      className="w-full min-h-screen flex flex-col lg:flex-row items-center lg:items-stretch   pt-15 relative bg-cover bg-center bg-no-repeat"
+      className="w-full min-h-screen flex flex-col lg:flex-row items-center lg:items-stretch pt-15 relative bg-cover bg-center bg-no-repeat"
       id="home"
       style={{
         backgroundImage: `url(${HeroSection.src})`,

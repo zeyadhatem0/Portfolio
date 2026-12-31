@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { miniProjects, projects } from "@/data/projects";
+import { projects } from "@/data/projects";
 import AddressSection from "@/shared/components/AddressSection";
-import ProjectCard from "@/shared/components/projects/ProjectCard";
+
 import { useTranslations } from "next-intl";
 import { RippleButton } from "@/components/ui/ripple-button";
-import MiniProjectCard from "./MiniProjectCard";
+import ProjectCard from "./ProjectCard";
 
 export default function Projects() {
   const t = useTranslations("projects");
@@ -27,15 +27,9 @@ export default function Projects() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 place-items-center">
         {visibleProjects.map((project) => (
-          <ProjectCard key={project.id} {...project} />
+          <ProjectCard key={project.id} project={project} />
         ))}
       </div>
-
-      {/* <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 place-items-center mt-8">
-        {miniProjects.map((project) => (
-          <MiniProjectCard key={project.id} {...project} />
-        ))}
-      </div> */}
 
       {projects.length > 2 && !isShowingAll && (
         <div className="flex justify-center mt-10">

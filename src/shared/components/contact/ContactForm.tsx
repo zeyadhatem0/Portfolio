@@ -58,6 +58,7 @@ function ContactForm() {
           type="text"
           placeholder={t("input_1.placeholder")}
           aria-invalid={!!errors.name}
+          className="ds-bg-card"
           {...register("name")}
         />
 
@@ -80,6 +81,7 @@ function ContactForm() {
           type="email"
           placeholder={t("input_2.placeholder")}
           aria-invalid={!!errors.email}
+             className="ds-bg-card"
           {...register("email")}
         />
 
@@ -100,8 +102,9 @@ function ContactForm() {
         <Textarea
           id="message"
           placeholder={t("input_3.placeholder")}
-          className="min-h-[140px] resize-none"
+          className="min-h-[140px] resize-none ds-bg-card"
           aria-invalid={!!errors.message}
+          
           {...register("message")}
         />
 

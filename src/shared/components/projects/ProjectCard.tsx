@@ -1,111 +1,113 @@
-"use client";
 import Image from "next/image";
-import { useState } from "react";
-
-import { FiChevronDown, FaGithub } from "@/assets/icons/icons";
-import { Project } from "@/data/projects";
+import Link from "next/link";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { FaGithub, FaLinkedinIn } from "@/assets/icons/icons";
 import useReveal from "@/animations/Reveal";
+import { Project } from "@/data/projects";
 import { BorderBeam } from "@/components/ui/border-beam";
 
-export default function ProjectCard({
-  id,
-  img,
-  title,
-  subtitle,
-  tech,
-  demoLink,
-  githubLink,
-  desc,
-  list,
-}: Project) {
-      useReveal(".Reveal-Section");
+const linkClass = "ds-text-disabled transition-colors hover:text-indigo-500";
 
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-
-  const toggleProject = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
+export default function ProjectCard({ project }: { project: Project }) {
+  useReveal(".Reveal-Section");
   return (
-    <div className="relative w-[90%] md:w-[85%] group Reveal-Section  overflow-hidden">
+    <article
+      key={project.id}
+      className="ds-bg-card flex w-100 max-w-full flex-col overflow-hidden rounded-2xl Reveal-Section"
+    >
+      <Image
+        src={project.image}
+        alt={project.title}
+        className="h-36 w-full object-cover"
+      />
 
-      <div
-        className={`rounded-xl overflow-hidden shadow-lg border ds-border-color ds-bg-alt`}
-      >
-        <div className="relative w-full h-56 overflow-hidden">
-          <Image
-            src={img}
-            alt={title}
-            fill
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-        </div>
+      <div className="flex flex-1 flex-col p-4">
+        <h2 className="text-lg font-bold">{project.title}</h2>
 
-        <div className="p-6 relative">
-          <div
-            className="flex items-center justify-between cursor-pointer"
-            onClick={() => toggleProject(id)}
-          >
-            <h1 className="font-semibold ds-text-2xl"> {title}</h1>
-            <FiChevronDown
-              className={`text-3xl text-blue-500 transition-transform duration-300 ${
-                openIndex === id ? "rotate-180" : ""
-              }`}
-            />
-          </div>
+        <p className="mt-1 line-clamp-2 text-sm opacity-70">
+          {project.description}
+        </p>
 
-          <p className="mt-1 ds-text-base">{subtitle}</p>
-
-          <div className="mt-3 flex flex-wrap gap-2">
-            {tech.map((tech, i) => (
-              <span
-                key={i}
-                className="px-3 py-1 text-sm bg-blue-600 text-white rounded-full"
+        {project.tech.length > 0 && (
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {project.tech.map(({ name, icon: Icon, color }) => (
+              <li
+                key={name}
+                title={name}
+                className="ds-border-color flex h-8 w-8 items-center justify-center rounded-lg border transition duration-200 hover:-translate-y-0.5 hover:border-indigo-500/50 hover:bg-indigo-500/10"
               >
-                {tech}
-              </span>
+                <Icon aria-label={name} className="h-4 w-4" style={{ color }} />
+              </li>
             ))}
-          </div>
+          </ul>
+        )}
 
-          <div className="flex items-center gap-5 mt-5">
-            <a
-              href={demoLink || "#"}
-              className="px-5 py-2 bg-blue-600 text-white text-sm rounded-full hover:bg-blue-700 transition-all"
-              target="_blank"
-            >
-              Live Demo
-            </a>
-            <a
-              href={githubLink || "#"}
-              className="flex items-center gap-2 px-5 py-2 border border-blue-500 text-blue-500 text-sm rounded-full hover:bg-blue-600 hover:text-white transition-all"
-              target="_blank"
-            >
-              <FaGithub />
-              GitHub
-            </a>
-          </div>
+        <div className="mt-auto flex items-center justify-between pt-4">
+          <div className="flex items-center gap-3">
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                className={linkClass}
+              >
+                <FaGithub className="h-4 w-4" />
+              </a>
+            )}
 
-          <div
-            className={`transition-all duration-500 overflow-hidden ${
-              openIndex === id
-                ? "max-h-60 mt-4 opacity-100"
-                : "max-h-0 opacity-0"
-            }`}
-          >
-            <p className="leading-relaxed ds-text-sm">{desc}</p>
+            {project.github && project.demo && (
+              <span
+                aria-hidden="true"
+                className="h-4 w-px bg-black/20 dark:bg-white/20"
+              />
+            )}
 
-            {list && (
-              <ul className="mt-3 space-y-1 text-sm leading-relaxed list-disc list-inside ds-text-base">
-                {Object.values(list).map((item, i) => (
-                  <li key={i} className="opacity-90">
-                    {item}
-                  </li>
-                ))}
-              </ul>
+            {project.demo && (
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Live demo"
+                className={linkClass}
+              >
+                <ExternalLink className="h-4 w-4" />
+              </a>
+            )}
+
+            {project.linkedin && (project.github || project.demo) && (
+              <span
+                aria-hidden="true"
+                className="h-4 w-px bg-black/20 dark:bg-white/20"
+              />
+            )}
+
+            {project.linkedin && (
+              <a
+                href={project.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className={linkClass}
+              >
+                <FaLinkedinIn className="h-4 w-4" />
+              </a>
             )}
           </div>
-          
+          <Link
+            href={`/project/${project.id}`}
+            className="group relative inline-flex items-center gap-1 overflow-hidden rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-3.5 py-2 text-sm font-semibold text-white shadow-md shadow-indigo-600/30 ring-1 ring-inset ring-white/20 transition duration-300 hover:shadow-lg hover:shadow-violet-600/50 hover:brightness-110"
+          >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+            />
+            View Details
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
         </div>
-         <BorderBeam
+      </div>
+      {/* <BorderBeam
         duration={10}
         size={400}
         borderWidth={3}
@@ -117,8 +119,7 @@ export default function ProjectCard({
         size={400}
         borderWidth={4}
         className="from-transparent via-blue-500 to-transparent"
-      />
-      </div>
-    </div>
+      /> */}
+    </article>
   );
 }
